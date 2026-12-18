@@ -37,16 +37,23 @@ def main():
             try:
                 rate_as_float = float(rate_as_str)
                 # Check if all user inputs are positive numbers
-                if principal_as_float > 0 and time_as_float > 0 and rate_as_float > 0:
-                    # Call the function calc_simp()
-                    simp_intr = calc_simp(
-                        principal_as_float, time_as_float, rate_as_float
-                    )
-
-                    # Display the simple interest to the user
-                    print("The simple interest is : ${}CAD".format(simp_intr))
+                if principal_as_float != 0 or time_as_float != 0 or rate_as_float != 0:
+                    # check if the user inputs are positive numbers
+                    if (
+                        principal_as_float > 0
+                        and time_as_float > 0
+                        and rate_as_float > 0
+                    ):
+                        # Call the function calc_simp()
+                        simp_intr = calc_simp(
+                            principal_as_float, time_as_float, rate_as_float
+                        )
+                        # Display the simple interest to the user
+                        print("The simple interest is : ${}CAD".format(simp_intr))
+                    else:
+                        print("sorry all values have to be greater than 0.")
                 else:
-                    print("sorry all values have to be greater than 0.")
+                    print("sorry 0 is not acceptable as a valid number.")
             except ValueError:
                 print(f"sorry {rate_as_str} is not a number.")
         except ValueError:
